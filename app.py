@@ -555,9 +555,8 @@ if nav_selection == "📊 Executive Dashboard":
             else:
                 st.info("No Sub Franchise NSF data available in the selected period.")
     else:
-        st.info("No NSF data available in the cloud database yet.")
-        
-    elif nav_selection == "🏬 Retail Operations":
+        st.info("No NSF data available in the cloud database yet.")      
+elif nav_selection == "🏬 Retail Operations":
     st.header("🏪 Retail Operations & Logistics")
     st.markdown("---")
     # ==========================================
