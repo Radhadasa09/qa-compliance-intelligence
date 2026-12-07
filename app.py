@@ -557,31 +557,7 @@ if nav_selection == "📊 Executive Dashboard":
     else:
         st.info("No NSF data available in the cloud database yet.")
         
-    st.markdown("### 👥 Store-by-Store Staff Compliance Status")
-    try:
-        if supabase is not None:
-            comp_response = supabase.table("store_monthly_compliance").select("*").execute()
-            if comp_response.data:
-                df_comp = pd.DataFrame(comp_response.data).sort_values(by='id', ascending=False)
-                st.dataframe(
-                    df_comp[['store_name', 'month_year', 'fostac_pending', 'medical_pending', 'fully_compliant', 'self_audit_done', 'self_audit_score', 'remark']],
-                    use_container_width=True, hide_index=True,
-                    column_config={
-                        "store_name": st.column_config.TextColumn("Store Name", width="medium"),
-                        "month_year": st.column_config.TextColumn("Audit Month"),
-                        "fostac_pending": st.column_config.NumberColumn("FoSTaC Pending", format="%d ⚠️"),
-                        "medical_pending": st.column_config.NumberColumn("Medical Pending", format="%d ⚠️"),
-                        "fully_compliant": st.column_config.CheckboxColumn("Fully Compliant?", default=False),
-                        "self_audit_done": st.column_config.TextColumn("Self Audit Done?"),
-                        "self_audit_score": st.column_config.NumberColumn("Self Audit Score (%)"),
-                        "remark": st.column_config.TextColumn("Remarks")
-                    }
-                )
-            else:
-                st.info("📂 No compliance data found.")
-    except Exception as e:
-        st.error(f"❌ Could not load compliance data from the cloud: {e}")
-elif nav_selection == "🏬 Retail Operations":
+    elif nav_selection == "🏬 Retail Operations":
     st.header("🏪 Retail Operations & Logistics")
     st.markdown("---")
     # ==========================================
@@ -902,7 +878,30 @@ elif nav_selection == "🏬 Retail Operations":
                     st.info("No FDU transfers logged.")
         except Exception as e:
             st.error(f"Error loading FDU compliance data: {e}")
-
+st.markdown("### 👥 Store-by-Store Staff Compliance Status")
+    try:
+        if supabase is not None:
+            comp_response = supabase.table("store_monthly_compliance").select("*").execute()
+            if comp_response.data:
+                df_comp = pd.DataFrame(comp_response.data).sort_values(by='id', ascending=False)
+                st.dataframe(
+                    df_comp[['store_name', 'month_year', 'fostac_pending', 'medical_pending', 'fully_compliant', 'self_audit_done', 'self_audit_score', 'remark']],
+                    use_container_width=True, hide_index=True,
+                    column_config={
+                        "store_name": st.column_config.TextColumn("Store Name", width="medium"),
+                        "month_year": st.column_config.TextColumn("Audit Month"),
+                        "fostac_pending": st.column_config.NumberColumn("FoSTaC Pending", format="%d ⚠️"),
+                        "medical_pending": st.column_config.NumberColumn("Medical Pending", format="%d ⚠️"),
+                        "fully_compliant": st.column_config.CheckboxColumn("Fully Compliant?", default=False),
+                        "self_audit_done": st.column_config.TextColumn("Self Audit Done?"),
+                        "self_audit_score": st.column_config.NumberColumn("Self Audit Score (%)"),
+                        "remark": st.column_config.TextColumn("Remarks")
+                    }
+                )
+            else:
+                st.info("📂 No compliance data found.")
+    except Exception as e:
+        st.error(f"❌ Could not load compliance data from the cloud: {e}")
 elif nav_selection == "🚚 Vendor & Supply Chain":
     st.subheader(f"Vendor Audit Management — {selected_month}")
     sub_tab_view, sub_tab_create = st.tabs(["📋 Recorded Audits", "📝 New Manufacturing Audit Checklist"])
