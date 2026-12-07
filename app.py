@@ -877,7 +877,7 @@ elif nav_selection == "🏬 Retail Operations":
                     st.info("No FDU transfers logged.")
         except Exception as e:
             st.error(f"Error loading FDU compliance data: {e}")
-st.markdown("### 👥 Store-by-Store Staff Compliance Status")
+    st.markdown("### 👥 Store-by-Store Staff Compliance Status")
     try:
         if supabase is not None:
             comp_response = supabase.table("store_monthly_compliance").select("*").execute()
